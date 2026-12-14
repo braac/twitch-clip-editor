@@ -233,7 +233,7 @@
       if (!isScrubbing) {
         const st = controller.state;
         const t = videoEl.currentTime;
-        if (t >= st.endOffset) {
+        if (t < st.startOffset || t >= st.endOffset) {
           videoEl.currentTime = st.startOffset;
           controller.setTime(st.startOffset);
           lastPresentedFrame = -1;
@@ -982,6 +982,11 @@
     const winLen = e0 - s0;
     const clickTime = clamp((e.clientX - rangeLeft) * invWidth, 0, dur);
 
+    // Ignore clicks on the dark timeline track outside the selected trim bars
+    if (mode === 'scrub' && e.target !== playheadEl && (clickTime < s0 || clickTime > e0)) {
+      return;
+    }
+
     // Pause video while dragging so playback ticks never fight the mouse
     const prevTime = controller.state.currentTime;
     const wasPlaying = Boolean(videoEl && (!videoEl.paused || resumeAfterSeek));
@@ -992,7 +997,7 @@
     let isSlidingBody = false;
 
     if (mode === 'scrub') {
-      controller.seek(clickTime);
+      controller.seek(clamp(clickTime, s0, e0));
     }
 
     function onMove(ev) {
@@ -1002,7 +1007,7 @@
       }
       const t = clamp((ev.clientX - rangeLeft) * invWidth, 0, dur);
       if (mode === 'scrub') {
-        controller.seek(t);
+        controller.seek(clamp(t, controller.state.startOffset, controller.state.endOffset));
       } else if (mode === 'left') {
         let ns = clamp(t, 0, controller.state.endOffset - MIN_CLIP);
         if (controller.state.endOffset - ns > maxClip) ns = controller.state.endOffset - maxClip;
@@ -1465,7 +1470,7 @@
               ontimeupdate={() => {
                 if (!videoEl || isScrubbing || rvfcActive) return;
                 const st = controller.state;
-                if (videoEl.currentTime >= st.endOffset) {
+                if (videoEl.currentTime < st.startOffset || videoEl.currentTime >= st.endOffset) {
                   videoEl.currentTime = st.startOffset;
                 }
                 controller.setTime(videoEl.currentTime);

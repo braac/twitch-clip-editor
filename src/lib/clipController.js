@@ -102,14 +102,14 @@ export function createClipController({
   }
 
   function setTime(nextTime) {
-    const clamped = clamp(nextTime, 0, state.duration || 90);
+    const clamped = clamp(nextTime, state.startOffset, state.endOffset);
     if (clamped === state.currentTime) return;
     state.currentTime = clamped;
     emitTime();
   }
 
   function seek(nextTime) {
-    const clamped = clamp(nextTime, 0, state.duration || 90);
+    const clamped = clamp(nextTime, state.startOffset, state.endOffset);
     state.currentTime = clamped;
     emitTime();
     for (const fn of seekListeners) fn(clamped);
