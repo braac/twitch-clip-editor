@@ -1027,9 +1027,17 @@
     function onUp() {
       isScrubbing = false;
       const st = controller.state;
-      if (mode === 'body' && !isSlidingBody) {
-        // Clicking inside the purple bar without dragging seeks directly to the clicked timestamp
-        controller.setTime(clickTime);
+      if (mode === 'body') {
+        if (!isSlidingBody) {
+          // Clicking inside the purple bar without dragging seeks directly to the clicked timestamp
+          controller.setTime(clickTime);
+        } else if (prevTime >= st.startOffset && prevTime < st.endOffset - 0.05) {
+          // Keep current seek position when it's still inside the slid clip window
+          controller.setTime(prevTime);
+        } else {
+          // Block moved completely ahead of or behind the seeked point -> play from clip start
+          controller.setTime(st.startOffset);
+        }
       } else if (mode === 'right') {
         // Restore prior seek position if still valid before the new end; never reset to start
         if (prevTime < st.endOffset - 0.05) {
