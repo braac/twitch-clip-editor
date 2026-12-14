@@ -13,7 +13,9 @@ export default defineConfig({
       entry: 'src/userscript.js',
       userscript: {
         name: 'Twitch Clip Editor (Refined Svelte)',
-        namespace: 'https://github.com/twitch-clip-editor-refined',
+        namespace: 'https://github.com/braac/twitch-clip-editor',
+        homepageURL: 'https://github.com/braac/twitch-clip-editor',
+        supportURL: 'https://github.com/braac/twitch-clip-editor/issues',
         version: '1.0.0',
         description: 'Ultra-fast Svelte 5 replacement for the Twitch PiP Clip Editor (>=10x faster than native React).',
         match: ['https://www.twitch.tv/*'],
