@@ -1,9 +1,9 @@
 {
-  "name": "twitch-clip-editor-refined",
+  "name": "twitch-clip-editor",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "High-performance Svelte 5 userscript port of the Twitch Clip Editor (>=10x faster than native React).",
+  "description": "Ultra-fast Svelte 5 replacement for the Twitch PiP Clip Editor (>=10x faster than native React).",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
